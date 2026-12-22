@@ -1,0 +1,25 @@
+{
+  "name": "erd-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client-side Mermaid ER diagram viewer with interactive diagram exploration.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "esbuild --servedir=dist --serve=127.0.0.1:4173",
+    "dev": "npm run build && npm run preview",
+    "check": "node --check src/app.js && node --check scripts/build.mjs"
+  },
+  "keywords": [
+    "mermaid",
+    "erd",
+    "database-schema",
+    "data-modeling",
+    "diagram-viewer",
+    "developer-tool"
+  ],
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "mermaid": "^11.12.2"
+  }
+}
