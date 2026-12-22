@@ -1,0 +1,25 @@
+erDiagram
+    COMPANY ||--o{ WAREHOUSE : owns
+    WAREHOUSE ||--o{ STOCK : stores
+    PRODUCT ||--o{ STOCK : tracks
+    COMPANY {
+        uuid id PK
+        string name
+    }
+    WAREHOUSE {
+        uuid id PK
+        uuid company_id FK
+        string name
+    }
+    PRODUCT {
+        uuid id PK
+        string sku UK
+        string name
+    }
+    STOCK {
+        uuid id PK
+        uuid warehouse_id FK
+        uuid product_id FK
+        int on_hand
+        int reserved
+    }
