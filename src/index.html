@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="color-scheme" content="dark light"/><title>ERD Studio</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="3" width="12" height="10" rx="2"/><rect x="17" y="19" width="12" height="10" rx="2"/><path d="M9 13v9h8M21 19V9h-6"/></svg></span><h1>ERD Studio</h1></div>
+  <div class="top-actions">
+    <button id="toggle-editor" aria-label="Toggle code editor" title="Toggle code editor">Code</button>
+    <button id="theme" aria-label="Switch color theme" title="Switch color theme">Light theme</button>
+    <button id="export" title="Download current diagram as SVG">Export SVG</button>
+  </div>
+</header>
+<div class="workspace" id="workspace">
+  <aside id="editor-panel">
+    <div class="panel-head"><h2>Mermaid code</h2><button id="close-editor" class="icon-button" title="Hide code editor" aria-label="Hide code editor">×</button></div>
+    <div class="file-actions"><button id="example">Example</button><button id="import">Import</button><input type="file" id="file" accept=".mmd,.mermaid,.md,.txt,text/plain" hidden/></div>
+    <div class="editor-wrap"><textarea id="code" spellcheck="false" aria-label="Mermaid diagram source" placeholder="Paste any Mermaid diagram here..."></textarea></div>
+    <div class="editor-foot"><span id="line-count">0 lines</span><button id="copy">Copy</button><button id="render" class="primary">Render diagram</button></div>
+    <div id="error" role="alert" hidden></div>
+  </aside>
+  <main id="main">
+    <div class="canvas-head">
+      <div><h2 id="diagram-title">Diagram</h2><p id="stats">Loading diagram…</p></div>
+      <div class="searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" list="table-list" placeholder="Find a table…" aria-label="Find a table"><datalist id="table-list"></datalist><button id="find">Find</button></div>
+    </div>
+    <div id="canvas" aria-label="Diagram canvas">
+      <div id="ghost-grid" aria-hidden="true"></div>
+      <div id="diagram" role="region" aria-label="Mermaid diagram"></div>
+      <div id="empty" class="empty"><strong>Preparing your diagram</strong><span>Large diagrams may take a moment.</span></div>
+      <div class="controls" aria-label="Zoom controls"><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><span id="zoom-value">100%</span><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><i></i><button id="fit">Fit</button><button id="fullscreen" title="Ctrl + Shift + F · Diagram only">Full screen</button></div>
+      <div id="selected" aria-live="polite"></div>
+      <div id="help">Drag / scroll to pan · Ctrl + scroll to zoom · Ctrl + Shift + scroll for fast zoom · Ctrl + Shift + F for fullscreen</div>
+    </div>
+  </main>
+</div>
+<script type="module" src="./assets/app.js"></script></body></html>
